@@ -290,10 +290,20 @@ document.addEventListener('submit', async e => {
   const email = f.querySelector('input[type=email]').value.trim();
   if (!KIT_FORM) { toast(LIVE_SITE ? 'Signups open very soon. Check back!' : 'You\'re on the list (preview: nothing was sent)'); f.reset(); return; }
   const btn = f.querySelector('button'); btn.disabled = true;
+  const url = `https://app.kit.com/forms/${KIT_FORM}/subscriptions`, body = new URLSearchParams({email_address: email});
   try {
-    await fetch(`https://app.kit.com/forms/${KIT_FORM}/subscriptions`, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({email_address: email})});
+    const r = await fetch(url, {method: 'POST', body, headers: {Accept: 'application/json'}});
+    const j = await r.json().catch(() => ({}));
+    if (j.status === 'failed') toast((j.errors && j.errors.messages && j.errors.messages[0]) || 'That email didn\'t work. Check it and try again.');
+    else { toast('You\'re on the list. Check your email to confirm.'); f.reset(); }
+  } catch {
+    // some ad blockers stop the request above; send it the old-fashioned way through a hidden frame instead
+    let fr = document.getElementById('kitframe');
+    if (!fr) { fr = document.createElement('iframe'); fr.name = fr.id = 'kitframe'; fr.hidden = true; document.body.appendChild(fr); }
+    const hf = document.createElement('form'); hf.method = 'POST'; hf.action = url; hf.target = 'kitframe'; hf.hidden = true;
+    hf.innerHTML = `<input name="email_address">`; hf.firstChild.value = email; document.body.appendChild(hf); hf.submit(); hf.remove();
     toast('You\'re on the list. Check your email to confirm.'); f.reset();
-  } catch { toast('That didn\'t go through. Try again?'); }
+  }
   btn.disabled = false;
 });
 
