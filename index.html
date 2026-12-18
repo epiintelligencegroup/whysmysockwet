@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why's My Sock Wet?</title>
+<meta name="description" content="Underground rap history you can wear. Knit socks for the artists, eras and sounds of the underground, from the founder of Wetfendisock.">
+<link rel="canonical" href="https://whysmysockwet.com/">
+<link rel="icon" type="image/svg+xml" href="s/logo-scream.svg">
+<link rel="apple-touch-icon" href="og/icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://whysmysockwet.com/">
+<meta property="og:title" content="Why's My Sock Wet?">
+<meta property="og:description" content="Underground rap history you can wear. Join the list for the next drop.">
+<meta property="og:image" content="https://whysmysockwet.com/og/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A working website mock-up for a sock brand built around underground rap. Visitors browse lines of socks (the founder's own line, eras of underground history, artist socks and genres), open an artist to see their drops, and hover a sock to hear a short beat. Upcoming drops are shown blurred with a countdown. White, cinematic streetwear shop style like a luxury product site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header id="nav">
+  <a class="brand" href="#" aria-label="Why's my sock wet? home"><img id="logo-oval" src="s/logo-oval.svg" alt="Why's my sock wet?"></a>
+  <nav class="links">
+    <a href="#wetfendisock">Wetfendisock</a>
+    <a href="#eras">Eras &amp; Moments</a>
+    <a href="#artists">Artists</a>
+    <a href="#genres">Genres</a>
+    <a href="#drops">Drops</a>
+  </nav>
+  <div class="tools">
+    <button id="snd" class="pill" aria-pressed="false" title="Hear a beat when you hover a sock"><i class="eq"><s></s><s></s><s></s></i><span>Sound off</span></button>
+    <button id="bagbtn" class="pill dark">Bag <span id="bagn">0</span></button>
+  </div>
+</header>
+<main id="app"><p class="loading">Loading the socks…</p></main>
+<footer class="band">
+  <div class="foot">
+    <div class="footlogo"><img src="s/logo-oval.svg" alt="Why's my sock wet?"></div>
+    <div><h4>Shop</h4><a href="#wetfendisock">Wetfendisock line</a><a href="#eras">Eras &amp; Moments</a><a href="#artists">Artists</a><a href="#genres">Genres</a><a href="#drops">Drop calendar</a></div>
+    <div><h4>Follow</h4><a href="https://www.twitch.tv/wetfendisock">Twitch</a><a href="https://www.tiktok.com/@whoiswetfendisock">TikTok</a><a href="https://www.instagram.com/wetfendisock">Instagram</a><a href="https://www.youtube.com/@wetfendisock">YouTube</a></div>
+    <div><h4>Drop list</h4><p>First dibs on every drop. Emails only when socks drop.</p><form class="notify"><input type="email" name="email_address" required placeholder="Your email" aria-label="Email"><button class="btn">Notify me</button></form></div>
+  </div>
+  <p class="fine">© 2026 Why's My Sock Wet? Independent fan tributes: the artists named here are not affiliated with and have not endorsed these socks. Your email is only used for drop announcements, and you can unsubscribe anytime. <span id="mockup-note">Preview: drop dates, prices and the hover beats are placeholders.</span></p>
+</footer>
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="more.js"></script>
+<script src="new.js"></script>
+<script src="app.js"></script>
+<script>if(document.documentElement.classList.contains("livesite"))document.getElementById("mockup-note").remove()</script>
+</body>
+</html>
