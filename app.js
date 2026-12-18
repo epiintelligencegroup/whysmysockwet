@@ -20,7 +20,7 @@ const day = iso => { const [y, m, d] = iso.split('-').map(Number); return new Da
 // Anywhere else (the Claude preview, localhost) every sock shows unblurred for designing.
 const LIVE_SITE = /(^|\.)whysmysockwet\.com$/.test(location.hostname) || new URLSearchParams(location.search).has('live');
 // Kit (kit.com) form id for the drop list. Paste it here once the free Kit account exists.
-const KIT_FORM = '';
+const KIT_FORM = '10354765';
 const PREVIEW = !LIVE_SITE;
 if (LIVE_SITE) document.documentElement.classList.add('livesite');
 // Artists shown unblurred (his pick 12/18); every other artist stays a blurred teaser, preview included.
