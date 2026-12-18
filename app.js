@@ -333,6 +333,7 @@ addEventListener('hashchange', route);
 addEventListener('keydown', e => { const tl = $('#tl'); if (!tl) return; if (e.key === 'ArrowRight') tl.scrollBy({left: 320, behavior: 'smooth'}); if (e.key === 'ArrowLeft') tl.scrollBy({left: -320, behavior: 'smooth'}); });
 
 route();
+if (new URLSearchParams(location.search).has('confirmed')) setTimeout(() => toast('You\'re confirmed. First dibs on every drop.'), 600);
 }
 
 // Logo: one click = home (default link), double click = show it big.
