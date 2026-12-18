@@ -100,6 +100,63 @@ function stop() {
 }
 
 /* ---------- pieces ---------- */
+// which option/colorway a card was swiped to, so opening the sock keeps it
+const PICK = {};
+const VORDER = ['el', 'rg', 'wl', 'gp'];
+function variantLook(s, v, alt) {
+  const altImg = s.altImg, ownAlt = alt && altImg && (v === 'el' || v === 'gp');
+  return {src: ownAlt ? (v === 'gp' ? altImg.replace('-alt.svg', '-alt-gp.svg') : altImg) : s.img[v],
+          filter: alt && !ownAlt ? (s.altFilter || `hue-rotate(${s.alt || 0}deg) saturate(1.1)`) : ''};
+}
+// Swipe on a card's picture: left/right = Elite, Regular, Wool, Grip; up/down = alt colorway.
+// Trackpad two-finger swipes on desktop; finger swipes on phones (up/down there stays page scroll, so the Alt chip flips it).
+function hookSwipe(c) {
+  const pic = c.querySelector('.pic'), img = pic && pic.querySelector('img'), s = find(c.dataset.id);
+  if (!img || !s || c.classList.contains('locked')) return;
+  const vs = VORDER.filter(v => s.img[v]);
+  const st = PICK[s.id] || {v: 'el', alt: false};
+  const ui = document.createElement('div'); ui.className = 'swipeui';
+  ui.innerHTML = `<span class="vname"></span><span class="dots">${vs.map(() => '<i></i>').join('')}</span><button type="button" class="altchip">Alt</button>`;
+  pic.appendChild(ui);
+  const show = (mark = true) => {
+    const L = variantLook(s, st.v, st.alt); img.src = L.src; img.style.filter = L.filter;
+    ui.querySelector('.vname').textContent = VNAME[st.v] + (st.alt ? ' · Alt' : '');
+    ui.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', vs[i] === st.v));
+    ui.querySelector('.altchip').classList.toggle('on', st.alt);
+    if (mark) { PICK[s.id] = {...st}; c.classList.add('swiped'); }
+  };
+  const step = d => { st.v = vs[(vs.indexOf(st.v) + d + vs.length) % vs.length]; show(); };
+  const flip = () => { st.alt = !st.alt; show(); };
+  PICK[s.id] ? show() : show(false);
+  ui.querySelector('.altchip').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); flip(); });
+  // trackpad
+  let ax = 0, ay = 0, cool = 0, since = 0;
+  c.addEventListener('pointerenter', () => { since = Date.now(); });
+  pic.addEventListener('wheel', e => {
+    const now = Date.now();
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      e.preventDefault(); if (now < cool) return;
+      ax += e.deltaX; if (Math.abs(ax) > 40) { step(ax > 0 ? 1 : -1); ax = 0; cool = now + 380; }
+    } else {
+      // only take over up/down once the pointer has rested on this card and the page isn't mid-scroll
+      if (now - since < 450 || now - lastScroll < 450) return;
+      e.preventDefault(); if (now < cool) return;
+      ay += e.deltaY; if (Math.abs(ay) > 40) { flip(); ay = 0; cool = now + 450; }
+    }
+  }, {passive: false});
+  // finger
+  let x0 = null, y0 = 0, moved = false;
+  pic.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; moved = false; }, {passive: true});
+  pic.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { step(dx < 0 ? 1 : -1); moved = true; }
+  });
+  c.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; } }, true);
+}
+let lastScroll = 0;
+addEventListener('scroll', () => { lastScroll = Date.now(); }, {passive: true});
+
 const lowest = s => s.img.rg ? PRICE.rg : PRICE.el;
 function card(s, opts = {}) {
   const live = isLive(s);
@@ -111,6 +168,7 @@ function card(s, opts = {}) {
     <div class="meta"><div><b>${label}</b><small>${sub}</small></div><span class="price">${live ? (LIVE_SITE ? 'Drop ' + s.drop : 'from $' + lowest(s)) : '<span class="badge soon">Soon</span>'}</span></div></a>`;
 }
 function hookCards(root) {
+  root.querySelectorAll('.card[data-id]').forEach(hookSwipe);
   root.querySelectorAll('[data-id]').forEach(c => {
     c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(c.dataset.id, c); });
     c.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') stop(); });
@@ -163,7 +221,7 @@ function sockView(id) {
   const s = find(id); if (!s) return home();
   if (s.line === 'artist' && !location.hash.startsWith('#sock-')) return artistView(s);
   const live = isLive(s), vs = Object.keys(s.img), L = LINES[s.line];
-  const st = {v: 'el', alt: false};
+  const st = PICK[s.id] ? {...PICK[s.id]} : {v: 'el', alt: false};
   const altImg = s.altImg, altF = s.altFilter || `hue-rotate(${s.alt || 0}deg) saturate(1.1)`;
   const crumbs = `<div class="crumbs"><a href="#">Home</a> / <a href="#${L.href}">${L.title}</a>${s.artist ? ` / <a href="#artist-${s.id}">${esc(s.artist)}</a>` : ''}</div>`;
   const html = `<section class="band"><div class="wrap pp">

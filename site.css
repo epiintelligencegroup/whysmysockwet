@@ -204,3 +204,16 @@ footer{border-top:1px solid var(--line)}
 .foot .notify{margin-top:8px}.foot .notify input{min-height:42px}
 @media(max-width:1000px) and (min-width:701px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .footlogo{display:flex;align-items:center}.footlogo img{width:100%;max-width:560px;height:auto;display:block}
+
+/* swipe through options on cards */
+.card .pic{touch-action:pan-y}
+.swipeui{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;gap:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.card:hover .swipeui,.card.swiped .swipeui{opacity:1}
+@media(hover:none){.swipeui{opacity:1}}
+.swipeui .vname{background:#fff;border-radius:99px;padding:4px 9px;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.swipeui .dots{display:flex;gap:4px;margin-left:auto}
+.swipeui .dots i{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.22)}
+.swipeui .dots i.on{background:#111}
+.swipeui .altchip{pointer-events:auto;border:0;background:#fff;border-radius:99px;padding:4px 9px;font:700 12px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.swipeui .altchip.on{background:#111;color:#fff}
+.card:not(.swiped) .swipeui .vname::before{content:'⇆ '}
