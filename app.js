@@ -209,7 +209,7 @@ function home() {
   const lineCard = l => { const L = LINES[l], s = byLine(l).find(isLive); return `<a class="line" href="#${L.href}" style="background:${L.bg}"><div><h3>${L.title}</h3><p>${L.blurb}</p></div><span class="go">${byLine(l).length} socks</span><img src="${s.img.el}" alt=""></a>`; };
   const words = ['Why\'s my sock wet?', 'Knit not printed', 'Elite · Regular · Wool · Grip', 'Underground history', 'Drop 002 loading', 'Hover to hear it'];
   return `<section class="hero band"><div class="title"><p class="kick">${LIVE_SITE ? 'Drop 001 · Coming soon' : 'Drop 001 is live'}</p><h1>Why's my sock <em>wet?</em></h1>
-      <p>Socks for people who know, and want to know, where the sound came from. Every pair tells a story from the underground.</p>
+      <p>Socks for people who know, and want to know, where the sound came from and the moments that made it. Every pair tells a story from the underground.</p>
       <div class="cta"><a class="btn red" href="#sock-signature">Shop the Signature</a><a class="btn ghost" href="#artists">Browse artists</a></div></div>
     <a class="stage" href="#sock-signature" data-id="signature" aria-label="The Signature sock"><div class="frame"></div><div class="hero-sock"><img src="${sig.img.el}" alt="The Signature elite sock"></div><span class="tag">The Signature${LIVE_SITE ? '' : ' · from $' + PRICE.rg}</span></a>
     <div class="side"><div class="panel"><h4>${n.name} drops ${day(n.date).toLocaleDateString('en-US', {month: 'long', day: 'numeric'})}</h4>${countdown(n.date)}
