@@ -25,7 +25,10 @@ const drop = id => DROPS.find(d => d.id === id);
 const day = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d, 12); };
 // On the real domain the site runs in drop-list mode: upcoming drops blurred, no prices or bag, email signup instead.
 // Anywhere else (the Claude preview, localhost) every sock shows unblurred for designing.
-const LIVE_SITE = /(^|\.)whysmysockwet\.com$/.test(location.hostname) || new URLSearchParams(location.search).has('live');
+// The real domain and the claude.ai preview both look like the live store (no prices, notify forms).
+// Only the real domain blurs upcoming drops; the preview shows every sock. ?shop brings back prices + bag for testing.
+const ON_DOMAIN = /(^|\.)whysmysockwet\.com$/.test(location.hostname) || new URLSearchParams(location.search).has('live');
+const LIVE_SITE = !new URLSearchParams(location.search).has('shop');
 // Kit (kit.com) form id for the drop list. Paste it here once the free Kit account exists.
 const KIT_FORM = '10354765';
 const PREVIEW = !LIVE_SITE;
@@ -36,7 +39,7 @@ const SHOW_ARTISTS = ['playboi-carti', 'lil-uzi-vert', 'nettspend', 'osamason', 
 const nameSize = n => Math.min(34, Math.floor(270 / Math.max(...n.split(' ').map(w => w.length))));
 // eras and genres always show (his call 12/18)
 const SHOW_EXTRA = ['eskimo-bros'];
-const isLive = s => SHOW_EXTRA.includes(s.id) || (s.line === 'artist' ? SHOW_ARTISTS.includes(s.id) : (s.line === 'era' || s.line === 'genre' || PREVIEW || drop(s.drop).live));
+const isLive = s => !ON_DOMAIN || SHOW_EXTRA.includes(s.id) || (s.line === 'artist' ? SHOW_ARTISTS.includes(s.id) : (s.line === 'era' || s.line === 'genre' || PREVIEW || drop(s.drop).live));
 const when = s => { const d = day(drop(s.drop).date); return d < new Date() ? 'soon' : d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}); };
 const accent = s => ACC[hash(s.id) % ACC.length];
 const liveFirst = a => [...a].sort((x, y) => (isLive(y) - isLive(x)) || (isLive(x) ? 0 : x.drop.localeCompare(y.drop)));
