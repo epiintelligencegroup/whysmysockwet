@@ -210,8 +210,8 @@ function home() {
   const words = ['Why\'s my sock wet?', 'Knit not printed', 'Elite · Regular · Wool · Grip', 'Underground history', 'Drop 002 loading', 'Hover to hear it'];
   return `<section class="hero band"><div class="title"><p class="kick">${LIVE_SITE ? 'Drop 001 · Coming soon' : 'Drop 001 is live'}</p><h1>Why's my sock <em>wet?</em></h1>
       <p>Socks for people who know, and want to know, where the sound came from. Every pair tells a story from the underground.</p>
-      <div class="cta"><a class="btn red" href="#sock-signature">Shop the Signature</a><a class="btn ghost" href="#artists">Browse artists</a></div></div>
-    <a class="stage" href="#sock-signature" data-id="signature" aria-label="The Signature sock"><div class="frame"></div><div class="hero-sock"><img src="${sig.img.el}" alt="The Signature elite sock"></div><span class="tag">The Signature${LIVE_SITE ? '' : ' · from $' + PRICE.rg}</span></a>
+      <div class="cta"><a class="btn red" id="herobtn" href="#sock-signature">Shop the Signature</a><a class="btn ghost" href="#artists">Browse artists</a></div></div>
+    <a class="stage" href="#sock-signature" data-id="signature" aria-label="The Signature sock"><div class="frame"></div><div class="hero-sock"><img src="${sig.img.el}" alt="The Signature elite sock"></div><span class="tag" id="herotag">The Signature${LIVE_SITE ? '' : ' · from $' + PRICE.rg}</span><span class="hdots" id="hdots"></span></a>
     <div class="side"><div class="panel"><h4>${n.name} drops ${day(n.date).toLocaleDateString('en-US', {month: 'long', day: 'numeric'})}</h4>${countdown(n.date)}
       <div class="tease"><img src="${tease[0].img.el}" alt=""><i>${tease.length} new socks</i></div><p class="mut" style="margin:10px 0 0;font-size:14px">${tease.filter(s => s.artist).map(s => esc(s.artist)).join(', ')} and more. You'll see them when they drop.</p></div>
       <div class="panel"><h4>Swipe a sock</h4><p class="mut" style="margin:0;font-size:14px">Swipe a sock sideways to flip through Elite, Regular, Wool and Grip. Swipe up for the alt colorway.</p></div></div></section>
@@ -323,6 +323,37 @@ document.addEventListener('submit', async e => {
 /* ---------- router ---------- */
 let bag = 0;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
+/* hero slideshow: cycles through every live sock that has a photo */
+var heroTimer;
+function heroSlides() {
+  clearInterval(heroTimer);
+  const st = document.querySelector('.hero .stage'); if (!st) return;
+  const img = st.querySelector('.hero-sock img'), tag = document.getElementById('herotag'), btn = document.getElementById('herobtn'), dots = document.getElementById('hdots');
+  const list = SOCKS.filter(s => isLive(s) && /s\/real\//.test(s.img.el) && s.line !== 'artist');
+  const sig = list.findIndex(s => s.id === 'signature'); if (sig > 0) list.unshift(list.splice(sig, 1)[0]);
+  if (list.length < 2) return;
+  list.forEach(s => { const i = new Image(); i.src = s.img.el; });
+  dots.innerHTML = list.map(() => '<i></i>').join('');
+  let k = 0;
+  const show = n => {
+    k = (n + list.length) % list.length; const s = list[k];
+    img.classList.add('out');
+    setTimeout(() => {
+      img.src = s.img.el; img.alt = s.name; st.href = '#sock-' + s.id; st.dataset.id = s.id;
+      tag.textContent = s.name; btn.textContent = 'Shop ' + s.name; btn.href = '#sock-' + s.id;
+      [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k));
+      img.classList.remove('out');
+    }, 350);
+  };
+  show(0);
+  const go = () => { clearInterval(heroTimer); heroTimer = setInterval(() => show(k + 1), 3200); };
+  go();
+  let x0 = null;
+  st.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+  st.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { show(k + (dx < 0 ? 1 : -1)); go(); } });
+  st.addEventListener('click', e => { if (st._swiped) e.preventDefault(); });
+}
+
 function route() {
   stop();
   const h = location.hash.slice(1);
@@ -336,7 +367,7 @@ function route() {
   else if (h.startsWith('sock-')) out = sockView(h.slice(5));
   else out = home();
   const o = typeof out === 'string' ? {html: out} : out;
-  app.innerHTML = o.html; o.after?.(); hookCards(app);
+  app.innerHTML = o.html; o.after?.(); hookCards(app); setTimeout(heroSlides);
   const tl = $('#tl');
   if (tl) { $('#prev').onclick = () => tl.scrollBy({left: -320, behavior: 'smooth'}); $('#nextb').onclick = () => tl.scrollBy({left: 320, behavior: 'smooth'}); }
   document.querySelectorAll('.links a').forEach(a => a.toggleAttribute('aria-current', '#' + h === a.getAttribute('href') || (h.startsWith('artist-') && a.getAttribute('href') === '#artists')));
