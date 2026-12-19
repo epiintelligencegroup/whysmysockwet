@@ -3,8 +3,15 @@ const $ = s => document.querySelector(s);
 const app = $('#app');
 const PRICE = {el: 25, rg: 18, wl: 24, gp: 22};
 const VNAME = {el: 'Elite', rg: 'Regular', wl: 'Wool', gp: 'Grip'};
-const VDESC = {el: 'Cushioned, full pattern, block stripes down the back.', rg: 'Solid ribbed crew with one bold graphic and the mark on the foot.', wl: 'Merino-blend knit in patterned bands, same colors.', gp: 'Silicone grip dots all over the sole so you don\'t slide when you\'re dancing. Same design.'};
+const VDESC = {el: 'Cushioned, full pattern, block stripes down the back.', rg: 'Solid ribbed crew with one bold graphic and the mark on the foot.', wl: 'Merino-blend knit in patterned bands, same colors.', gp: 'Our regular sock with silicone grip dots on the sole so you don\'t slide when you\'re dancing.'};
 SOCKS.forEach(s => { const b = s.img.rg || s.img.el; s.img.gp = /-(rg|el)\.svg$/.test(b) ? b.replace(/-(rg|el)\.svg$/, '-gp.svg') : b.replace(/\.svg$/, '-gp.svg'); });
+// Photoreal renders (s/real/*.jpg, listed in real.js) replace the flat drawings wherever one exists.
+const RL = new Set(typeof REAL !== 'undefined' ? REAL : []);
+const R = p => { const n = p && p.split('/').pop().replace('.svg', ''); return n && RL.has(n) ? 's/real/' + n + '.jpg' : p; };
+SOCKS.forEach(s => {
+  for (const v in s.img) s.img[v] = R(s.img[v]);
+  if (s.altImg) s.altImg = R(s.altImg);
+});
 const LINES = {
   wfs: {title: 'Wetfendisock', href: 'wetfendisock', bg: '#EC1C2B', blurb: 'The founder\'s own line. The Signature plus the six that started Drop 001.'},
   era: {title: 'Eras & Moments', href: 'eras', bg: '#1F4ED2', blurb: 'Moments in underground history. No names, no faces, just the date on the cuff.'},
@@ -104,8 +111,8 @@ function stop() {
 const PICK = {};
 const VORDER = ['el', 'rg', 'wl', 'gp'];
 function variantLook(s, v, alt) {
-  const altImg = s.altImg, ownAlt = alt && altImg && (v === 'el' || v === 'gp');
-  return {src: ownAlt ? (v === 'gp' ? altImg.replace('-alt.svg', '-alt-gp.svg') : altImg) : s.img[v],
+  const altImg = s.altImg, ownAlt = alt && altImg && v === 'el';
+  return {src: ownAlt ? altImg : s.img[v],
           filter: alt && !ownAlt ? (s.altFilter || `hue-rotate(${s.alt || 0}deg) saturate(1.1)`) : ''};
 }
 // Swipe on a card's picture: left/right = Elite, Regular, Wool, Grip; up/down = alt colorway.
@@ -243,8 +250,8 @@ function sockView(id) {
     const upd = () => {
       if (!live) return;
       // eras have hand-made alt art for elite (and its grip); every other option gets the alt as a color shift
-      const ownAlt = st.alt && altImg && (st.v === 'el' || st.v === 'gp');
-      img.src = ownAlt ? (st.v === 'gp' ? altImg.replace('-alt.svg', '-alt-gp.svg') : altImg) : s.img[st.v];
+      const ownAlt = st.alt && altImg && st.v === 'el';
+      img.src = ownAlt ? altImg : s.img[st.v];
       img.style.filter = st.alt && !ownAlt ? altF + ' drop-shadow(0 26px 26px rgba(0,0,0,.25))' : '';
       if ($('#price')) $('#price').textContent = st.alt ? '$' + (PRICE[st.v] * 2 - 10) + ' for 2' : '$' + PRICE[st.v];
       $('#vdesc').textContent = VDESC[st.v] + (st.alt ? ' The alt is only sold as a 2-pack with the main.' : '');

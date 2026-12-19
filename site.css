@@ -217,3 +217,8 @@ footer{border-top:1px solid var(--line)}
 .swipeui .altchip{pointer-events:auto;border:0;background:#fff;border-radius:99px;padding:4px 9px;font:700 12px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .swipeui .altchip.on{background:#111;color:#fff}
 .card:not(.swiped) .swipeui .vname::before{content:'⇆ '}
+
+/* photoreal renders: white studio background melts into the card */
+img[src*="s/real/"]{mix-blend-mode:multiply}
+.card .pic img[src*="s/real/"]{height:100%;transform:scale(1.08)}
+.card:hover .pic img[src*="s/real/"]{transform:rotate(-3deg) scale(1.12)}
