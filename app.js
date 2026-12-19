@@ -35,7 +35,8 @@ const SHOW_ARTISTS = ['playboi-carti', 'lil-uzi-vert', 'nettspend', 'osamason', 
 // shrink long artist names so they never break mid-word (sized by the longest word)
 const nameSize = n => Math.min(34, Math.floor(270 / Math.max(...n.split(' ').map(w => w.length))));
 // eras and genres always show (his call 12/18)
-const isLive = s => s.line === 'artist' ? SHOW_ARTISTS.includes(s.id) : (s.line === 'era' || s.line === 'genre' || PREVIEW || drop(s.drop).live);
+const SHOW_EXTRA = ['eskimo-bros'];
+const isLive = s => SHOW_EXTRA.includes(s.id) || (s.line === 'artist' ? SHOW_ARTISTS.includes(s.id) : (s.line === 'era' || s.line === 'genre' || PREVIEW || drop(s.drop).live));
 const when = s => { const d = day(drop(s.drop).date); return d < new Date() ? 'soon' : d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}); };
 const accent = s => ACC[hash(s.id) % ACC.length];
 const liveFirst = a => [...a].sort((x, y) => (isLive(y) - isLive(x)) || (isLive(x) ? 0 : x.drop.localeCompare(y.drop)));
