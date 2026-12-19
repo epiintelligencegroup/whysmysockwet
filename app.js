@@ -331,15 +331,17 @@ function heroSlides() {
   const img = st.querySelector('.hero-sock img'), tag = document.getElementById('herotag'), btn = document.getElementById('herobtn'), dots = document.getElementById('hdots');
   // one from each line: Signature, an Eras & Moments sock, an artist sock, a genre sock
   const list = ['signature', 'blown-speaker', 'pz', 'dark-plugg'].map(find).filter(Boolean);
+  const HERO_IMG = {'blown-speaker': 's/real/moment-blown-speaker-gp.webp?v=' + (typeof REAL_V !== 'undefined' ? REAL_V : 1)};   // its grip photo until the regular one is rendered
+  const pic = s => HERO_IMG[s.id] || s.img.el;
   if (list.length < 2) return;
-  list.forEach(s => { const i = new Image(); i.src = s.img.el; });
+  list.forEach(s => { const i = new Image(); i.src = pic(s); });
   dots.innerHTML = list.map(() => '<i></i>').join('');
   let k = 0;
   const show = n => {
     k = (n + list.length) % list.length; const s = list[k];
     img.classList.add('out');
     setTimeout(() => {
-      img.src = s.img.el; img.alt = s.name; st.href = '#sock-' + s.id; st.dataset.id = s.id;
+      img.src = pic(s); img.alt = s.name; st.href = '#sock-' + s.id; st.dataset.id = s.id;
       tag.textContent = s.artist ? s.artist + ' · ' + s.name : s.name; btn.textContent = 'Shop ' + (s.artist || s.name); btn.href = '#sock-' + s.id;
       [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k));
       img.classList.remove('out');
