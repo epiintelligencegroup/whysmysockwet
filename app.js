@@ -7,7 +7,7 @@ const VDESC = {el: 'Cushioned, full pattern, block stripes down the back.', rg: 
 SOCKS.forEach(s => { const b = s.img.rg || s.img.el; s.img.gp = /-(rg|el)\.svg$/.test(b) ? b.replace(/-(rg|el)\.svg$/, '-gp.svg') : b.replace(/\.svg$/, '-gp.svg'); });
 // Photoreal renders (s/real/*.jpg, listed in real.js) replace the flat drawings wherever one exists.
 const RL = new Set(typeof REAL !== 'undefined' ? REAL : []);
-const R = p => { const n = p && p.split('/').pop().replace('.svg', ''); return n && RL.has(n) ? 's/real/' + n + '.jpg' : p; };
+const R = p => { const n = p && p.split('/').pop().replace('.svg', ''); return n && RL.has(n) ? 's/real/' + n + '.webp' : p; };
 SOCKS.forEach(s => {
   for (const v in s.img) s.img[v] = R(s.img[v]);
   if (s.altImg) s.altImg = R(s.altImg);
@@ -44,6 +44,7 @@ const find = id => SOCKS.find(s => s.id === id);
 
 /* ---------- sound: a short placeholder beat per sock ---------- */
 let ctx = null, soundOn = false, cur = null;
+const SOUND_ENABLED = false; // muted site-wide for now (his call 12/19); flip to true to bring the beats back
 const sndBtn = $('#snd');
 function unlock() {
   if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return false; } }
@@ -51,6 +52,7 @@ function unlock() {
   return true;
 }
 function setSound(on) {
+  if (!SOUND_ENABLED) on = false;
   soundOn = on && unlock();
   sndBtn.setAttribute('aria-pressed', soundOn);
   sndBtn.querySelector('span').textContent = soundOn ? 'Sound on' : 'Sound off';
@@ -208,7 +210,7 @@ function home() {
     <a class="stage" href="#sock-signature" data-id="signature" aria-label="The Signature sock"><div class="frame"></div><div class="hero-sock"><img src="${sig.img.el}" alt="The Signature elite sock"></div><span class="tag">The Signature${LIVE_SITE ? '' : ' · from $' + PRICE.rg}</span></a>
     <div class="side"><div class="panel"><h4>${n.name} drops ${day(n.date).toLocaleDateString('en-US', {month: 'long', day: 'numeric'})}</h4>${countdown(n.date)}
       <div class="tease"><img src="${tease[0].img.el}" alt=""><i>${tease.length} new socks</i></div><p class="mut" style="margin:10px 0 0;font-size:14px">${tease.filter(s => s.artist).map(s => esc(s.artist)).join(', ')} and more. You'll see them when they drop.</p></div>
-      <div class="panel"><h4>Hover a sock</h4><p class="mut" style="margin:0;font-size:14px">Turn the sound on and every sock plays its song. On a phone, tap once to hear it, tap again to open.</p></div></div></section>
+      <div class="panel"><h4>Swipe a sock</h4><p class="mut" style="margin:0;font-size:14px">Swipe a sock sideways to flip through Elite, Regular, Wool and Grip. Swipe up for the alt colorway.</p></div></div></section>
   <div class="ticker" aria-hidden="true"><div>${[...words, ...words].map(w => `<span>${w}</span>`).join('')}</div></div>
   <section class="band"><div class="wrap">${sh('Four ways in', 'Pick your lane')}<div class="lines">${['wfs', 'era', 'artist', 'genre'].map(lineCard).join('')}</div></div></section>
   <section class="band" style="background:var(--soft)"><div class="wrap">${sh('Drop 001', LIVE_SITE ? 'First up' : 'Out now', '', '<a class="btn" href="#drops">Drop calendar</a>')}<div class="grid">${SOCKS.filter(s => s.drop === '001' && s.line !== 'genre').slice(0, 8).map(s => card(s)).join('')}</div></div></section>`;
