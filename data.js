@@ -118,14 +118,14 @@ const SOCKS=[
 "line": "era",
 "name": "Christmas Rage",
 "sub": "The night everything changed",
-"story": "On Christmas Day 2020 a whole scene got a new sound to fight over. Little vampires on the leg, fangs on the toe, blood dripping off. Some albums you hear, some you survive.",
+"story": "On Christmas Day 2020 a whole scene got a new sound to fight over. Ink dripping off the cuff, a bite up top, bats rising off the heel. Some albums you hear, some you survive.",
 "drop": "001",
 "img": {
 "el": "s/moment-christmas-rage.svg"
 },
 "altImg": "s/moment-christmas-rage-alt.svg",
 "date": "Dec 25, 2020",
-"desc": "The album that split fans, then became the rage blueprint. Blood red covered in little vampires, with fangs on the toe dripping blood."
+"desc": "The album that split fans, then became the rage blueprint. Blood red, black drips, a bite and a swarm of bats."
 },
 {
 "id": "class-of-2016",
@@ -133,14 +133,14 @@ const SOCKS=[
 "line": "era",
 "name": "Class of 2016",
 "sub": "The start of it all",
-"story": "2016 was the breakout year: the freshman class that changed everything, producer tags louder than the verses, the first real wave of what we call underground now. Letterman red, chenille patches, one for each of them.",
+"story": "2016 was the breakout year: ten freshmen on one cover, a cypher people still replay, and a new wave walking through the front door. Cover-sticker colors, all-white like the fits, and one little symbol for each of the ten. Gold ring for the 10th spot.",
 "drop": "001",
 "img": {
 "el": "s/moment-class-of-2016.svg"
 },
 "altImg": "s/moment-class-of-2016-alt.svg",
 "date": "2016",
-"desc": "The breakout year that started it all: the freshman cypher class and the producer-tag era. A letterman sock with chenille patches."
+"desc": "The breakout year: ten freshmen, one cypher, a new wave. Sticker-bright cyan, magenta and yellow with a symbol for each of the ten."
 },
 {
 "id": "blown-speaker",

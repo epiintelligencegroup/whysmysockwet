@@ -24,10 +24,10 @@ const MORE = {
  ['The design', 'Leopard spots in our own colors, packed tight so they still look good after somebody lands on your foot. Built for getting stepped on.']],
 'christmas-rage': [
  ['The moment', 'Christmas Day 2020. An album that a lot of fans hated on the first listen, argued about for weeks, then could not stop playing. It became the blueprint for the rage sound that followed.'],
- ['The design', 'Blood red, covered in little vampires. The toe has fangs and it is dripping. No names, no faces, just the date. If you know, you know.']],
+ ['The design', 'Blood red with black ink dripping off the cuff, a bite mark up top and bats rising from the heel. No names, no faces, just the date. If you know, you know.']],
 'class-of-2016': [
  ['The moment', '2016 felt like the year the underground walked through the front door. A freshman class people still argue about, producer tags louder than the verses, and the start of a lot of the sounds we have now.'],
- ['The design', 'A letterman sock: varsity red with chenille-style patches, one for each of them, like a jacket from a school that only existed on the internet.']],
+ ['The design', 'The New Wave: bubble-sticker 2016 in cyan, magenta and yellow on a white sock like the all-white cover fits. Ten symbols for the ten: a pickle, a knife, a palm tree, a pink diamond, a panda, a cracked record for the wrong beat, a Chicago star, the Empire State, a snare drum, and a boat in the gold ring for the 10th spot.']],
 'blown-speaker': [
  ['The moment', 'The SoundCloud explosion. Bass so loud it distorted, and nobody fixed it because the distortion was the point. Laptop speakers and car subs suffered for it.'],
  ['The design', 'A waveform drawn right up the leg, clipping into the red on hot orange. If your speaker never blew, were you even listening?']],
