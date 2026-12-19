@@ -85,8 +85,12 @@ NEW_ARTISTS.forEach(a => {
   MORE[a.id] = a.more;
 });
 
-// Eskimo Bros: WETFENDISOCK line, design pending
-SOCKS.push({id: 'eskimo-bros', key: 'eskimo-bros', line: 'wfs', name: 'Eskimo Bros', sub: 'Design in the works', story: 'Story coming with the design.', drop: '004', img: {...BLANK}, alt: 0, pending: true});
+// Eskimo Bros: WETFENDISOCK line, his group chat (tools/eskimo.py)
+SOCKS.push({id: 'eskimo-bros', key: 'eskimo-bros', line: 'wfs', name: 'Eskimo Bros', sub: 'Named after the group chat',
+  story: "Eskimo Bros is the name of my group chat with my day ones. We went to school together, ran an intramural hoops team together, took trips together, and somewhere along the way found out we had a lot more in common than we planned. Don't ask. Igloos, snowflakes, a ball in play and somebody always typing. Icicles on the cuff because the chat stays cold and the sock stays wet.",
+  more: [['The design', 'Navy elite packed with igloos, snowflakes, basketballs, paper planes for the trips and chat bubbles mid-type, with an orange back stripe like a team jersey. The regular is ice blue with one igloo, the chat bubble above it and a ball rolling toward the toe. The wool knits it all into snowflake, igloo and hoops bands.'],
+         ['Why it matters', 'Every sock in this line is a piece of my life. This one is for the guys who knew me before any of this.']],
+  drop: '004', img: {el: 's/eskimo-bros-el.svg', rg: 's/eskimo-bros-rg.svg', wl: 's/eskimo-bros-wl.svg'}, alt: 200});
 
 // Eras & Moments: regular + wool versions (tools/eras_variants.py), and an alt hue for the options without their own alt art
 const ERA_ALT = {'christmas-rage': 160, 'class-of-2016': 200, 'blown-speaker': 200, 'bell-season': 280, 'jerk-revival': 120, 'drumless': 40, 'crank': 150};
