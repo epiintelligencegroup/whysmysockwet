@@ -329,8 +329,8 @@ function heroSlides() {
   clearInterval(heroTimer);
   const st = document.querySelector('.hero .stage'); if (!st) return;
   const img = st.querySelector('.hero-sock img'), tag = document.getElementById('herotag'), btn = document.getElementById('herobtn'), dots = document.getElementById('hdots');
-  const list = SOCKS.filter(s => isLive(s) && /s\/real\//.test(s.img.el) && s.line !== 'artist');
-  const sig = list.findIndex(s => s.id === 'signature'); if (sig > 0) list.unshift(list.splice(sig, 1)[0]);
+  // one from each line: Signature, an Eras & Moments sock, an artist sock, a genre sock
+  const list = ['signature', 'blown-speaker', 'pz', 'dark-plugg'].map(find).filter(Boolean);
   if (list.length < 2) return;
   list.forEach(s => { const i = new Image(); i.src = s.img.el; });
   dots.innerHTML = list.map(() => '<i></i>').join('');
@@ -340,7 +340,7 @@ function heroSlides() {
     img.classList.add('out');
     setTimeout(() => {
       img.src = s.img.el; img.alt = s.name; st.href = '#sock-' + s.id; st.dataset.id = s.id;
-      tag.textContent = s.name; btn.textContent = 'Shop ' + s.name; btn.href = '#sock-' + s.id;
+      tag.textContent = s.artist ? s.artist + ' · ' + s.name : s.name; btn.textContent = 'Shop ' + (s.artist || s.name); btn.href = '#sock-' + s.id;
       [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k));
       img.classList.remove('out');
     }, 350);
