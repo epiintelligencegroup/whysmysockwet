@@ -7,7 +7,7 @@ const VDESC = {el: 'Cushioned, full pattern, block stripes down the back.', rg: 
 SOCKS.forEach(s => { const b = s.img.rg || s.img.el; s.img.gp = /-(rg|el)\.svg$/.test(b) ? b.replace(/-(rg|el)\.svg$/, '-gp.svg') : b.replace(/\.svg$/, '-gp.svg'); });
 // Photoreal renders (s/real/*.jpg, listed in real.js) replace the flat drawings wherever one exists.
 const RL = new Set(typeof REAL !== 'undefined' ? REAL : []);
-const R = p => { const n = p && p.split('/').pop().replace('.svg', ''); return n && RL.has(n) ? 's/real/' + n + '.webp' : p; };
+const R = p => { const n = p && p.split('/').pop().replace('.svg', ''); return n && RL.has(n) ? 's/real/' + n + '.webp?v=' + (typeof REAL_V !== 'undefined' ? REAL_V : 1) : p; };
 SOCKS.forEach(s => {
   for (const v in s.img) s.img[v] = R(s.img[v]);
   if (s.altImg) s.altImg = R(s.altImg);
