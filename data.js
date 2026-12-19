@@ -133,14 +133,14 @@ const SOCKS=[
 "line": "era",
 "name": "Class of 2016",
 "sub": "The start of it all",
-"story": "2016 was the breakout year: ten freshmen on one cover, a cypher people still replay, and a new wave walking through the front door. Black and white like a class photo page: ten boxes, one symbol for each of the ten, and the 10th spot boxed in gold.",
+"story": "2016 was the breakout year: ten freshmen on one cover, a cypher people still replay, and a new wave walking through the front door. South Beach colors off that cover: a neon sunset fade up the leg, one line-drawn symbol for each of the ten, and the 10th spot in a yellow ring.",
 "drop": "001",
 "img": {
 "el": "s/moment-class-of-2016.svg"
 },
 "altImg": "s/moment-class-of-2016-alt.svg",
 "date": "2016",
-"desc": "The breakout year: ten freshmen, one cypher, a new wave. A yearbook grid of ten symbols, the 10th spot in gold."
+"desc": "The breakout year: ten freshmen, one cypher, a new wave. Neon sunset fade, ten symbols, the 10th spot ringed in yellow."
 },
 {
 "id": "blown-speaker",
